@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# Aplikasi Catatan Pribadi (React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Proyek ini adalah aplikasi web "Catatan Pribadi" yang dibuat menggunakan React. Aplikasi ini memungkinkan pengguna untuk membuat, menghapus, mengarsipkan, dan mencari catatan pribadi mereka. Proyek ini dibangun sebagai submission untuk memenuhi kriteria dari kelas "Belajar Membuat Aplikasi Web dengan React" di Dicoding.
 
-## Available Scripts
+## Fitur Utama
 
-In the project directory, you can run:
+Aplikasi ini mencakup semua kriteria utama dan opsional yang disyaratkan:
 
-### `npm start`
+  * **Menampilkan Catatan:** Menampilkan daftar catatan aktif dan yang diarsipkan.
+  * **Tambah Catatan:** Pengguna dapat menambahkan catatan baru melalui form input.
+  * **Hapus Catatan:** Pengguna dapat menghapus catatan.
+  * **Arsip/Pindahkan Catatan:** Pengguna dapat memindahkan catatan dari daftar aktif ke arsip, dan sebaliknya.
+  * **Pencarian Catatan:** Fitur pencarian dinamis berdasarkan judul catatan.
+  * **Limit Judul:** Form input memiliki validasi untuk membatasi judul hingga 50 karakter, lengkap dengan sisa karakter.
+  * **Conditional Rendering:** Menampilkan pesan "Tidak ada catatan" jika daftar catatan (aktif maupun arsip) kosong.
+  * **Komponen Fungsional:** Dibangun sepenuhnya menggunakan *Functional Components* React dengan *Hooks* (useState).
+  * **Struktur Komponen:** Kode dipecah menjadi komponen-komponen kecil yang reusable (seperti `NoteHeader`, `NoteInput`, `NoteList`, `NoteItem`).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Teknologi yang Digunakan
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+  * **React:** Library utama untuk membangun antarmuka pengguna.
+  * **Vite:** *Build tool* modern untuk pengembangan front-end yang cepat.
+  * **JavaScript (ES6+):** Bahasa pemrograman yang digunakan.
+  * **CSS:** Untuk styling kustom komponen.
 
-### `npm test`
+## Instalasi dan Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Untuk menjalankan proyek ini di lingkungan lokal Anda, ikuti langkah-langkah berikut:
 
-### `npm run build`
+1.  **Clone repository** (atau pastikan Anda memiliki folder proyeknya):
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+    ```bash
+    git clone [URL_REPOSITORY_ANDA]
+    cd catatan-pribadi
+    ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2.  **Instal dependencies** yang diperlukan menggunakan npm:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+    ```bash
+    npm install
+    ```
 
-### `npm run eject`
+3.  **Jalankan aplikasi** dalam mode development:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+    ```bash
+    npm run dev
+    ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4.  Buka browser Anda dan navigasi ke `http://localhost:5173` (atau port lain yang ditampilkan di terminal Anda).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Struktur Folder Komponen
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Proyek ini menggunakan struktur folder yang terorganisir untuk memisahkan komponen-komponen UI.
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+|-- components/
+|   |-- NoteHeader.js      # Bagian header dan bar pencarian
+|   |-- NoteInput.js       # Form untuk menambah catatan baru
+|   |-- NoteList.js        # Kontainer untuk me-render daftar NoteItem
+|   |-- NoteItem.js        # Komponen pembungkus untuk satu catatan
+|   |-- NoteItemContent.js # Bagian konten (judul, tanggal, body)
+|   |-- NoteItemAction.js  # Bagian tombol (Hapus, Arsip/Pindah)
+|-- data/
+|   |-- index.js           # Menyediakan data awal (initial data)
+|-- App.jsx                # Komponen utama aplikasi
+|-- main.jsx               # Entry point aplikasi
+|-- index.css              # File styling global
+```
